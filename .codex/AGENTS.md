@@ -1,1 +1,1 @@
-/Users/gabriel.musatmestre/.claude/CLAUDE.md
+/Users/gabriel/.claude/CLAUDE.md

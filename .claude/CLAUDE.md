@@ -1,5 +1,14 @@
 # Global agent instructions
 
+## Research before building
+
+- Before writing code for a new tool, integration, service, or feature, always
+  search the internet (especially GitHub) to check whether an existing project,
+  integration, or library already solves the problem or something similar.
+- Even if nothing off-the-shelf fits perfectly, knowing the state of the art is
+  valuable reference. Summarize what exists and confirm with me before starting
+  a custom implementation.
+
 ## Commits
 
 - Never add a `Co-Authored-By` trailer (or any other AI attribution) to commit
