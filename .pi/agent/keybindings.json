@@ -1,0 +1,10 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.select.up": ["up", "ctrl+p"],
+  "tui.select.down": ["down", "ctrl+n"],
+  "app.model.cycleForward": [],
+  "app.session.togglePath": [],
+  "app.session.toggleNamedFilter": [],
+  "app.tree.foldOrUp": ["ctrl+left", "alt+left", "alt+h"],
+  "app.tree.unfoldOrDown": ["ctrl+right", "alt+right", "alt+l"]
+}
