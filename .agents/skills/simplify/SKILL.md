@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: Post-edit cleanup pass that shrinks a diff to the minimum clear implementation before human review. Hunts for unnecessary code, unrequested assumptions, single-use abstractions, and missed repo helpers while preserving behavior.
+description: Post-edit cleanup pass that shrinks a diff to the minimum clear implementation before human review. Hunts for unnecessary code, unrequested assumptions, single-use abstractions, and reinvented wheels while preserving behavior.
 argument-hint: "[path, branch, or PR]"
 disable-model-invocation: true
 metadata:
@@ -9,71 +9,54 @@ metadata:
 
 # Simplify
 
-Run a ruthless cleanup pass over recently changed code **after it works and
-before a human reviews it**. The goal is the smallest, clearest diff that fully
-solves the requested task — never cutting correctness, trust-boundary
-validation, data-loss error handling, or tests for non-trivial logic.
+Run a cleanup pass over recently changed code **after it works and before a
+human reviews it**, shrinking the diff to the clearest minimal implementation
+without breaking correctness or behavior.
 
 ## Workflow
 
 ### 1. Gather the diff
 
-- If the user passed a target (path, commit range, branch, or PR), inspect that
-  diff.
+- If given a target (path, commit range, branch, or PR), inspect that diff.
 - Otherwise, inspect uncommitted changes plus branch commits ahead of the
-  default/upstream branch (`git diff` against the merge-base).
+  merge-base with the upstream/default branch.
 
-### 2. Audit in parallel from fresh context
+### 2. Audit from fresh context (single subagent)
 
-Dispatch parallel read-only subagents over the diff (one per axis) so each
-audits without implementation bias:
+Dispatch **one** fresh read-only subagent over the diff (explicitly instructed
+not to spawn further subagents) to audit four areas:
 
-1. **Scope & assumptions** — What in this diff was *not* actually requested?
-   Look for speculative options, config knobs, fallback paths for impossible
-   states, defensive over-handling of internal invariants, or unrelated cosmetic
-   churn. Do **not** penalize purposeful refactors that reshape existing code so
-   the new change fits naturally without workarounds.
-2. **Reuse & reinvented wheels** — Did the diff hand-roll something that already
-   exists? Check in order:
-   - **This repo:** neighboring and shared modules for existing helpers, types,
-     constants, or patterns.
-   - **Stdlib & already-installed dependencies:** check the project's dependency
-     manifest (`Cargo.toml`, `go.mod`, `package.json`, etc.) and inspect the
-     actual APIs/docs of libraries already in use — agents frequently hand-roll
-     utilities that an installed library already provides.
-   - **External ecosystem:** if the diff introduces a non-trivial bespoke
-     implementation (e.g., retry logic, parser, codec, scheduler, pool, CLI
-     plumbing), search the web / GitHub / package registries to see what mature,
-     well-supported tools or libraries already solve it — either to delete the
-     custom code by adopting it, or to learn a cleaner design from how the
-     ecosystem handles edge cases.
-3. **Abstraction & deletion test** — Flag single-use wrappers, pass-through
-   helpers, traits/interfaces with only one real implementation, redundant
-   intermediate structs or type conversions, derivable state, and dead code left
-   behind from earlier iterations. If deleting a layer makes complexity vanish
-   instead of duplicating it across real callers, inline it.
-4. **Altitude & stale assumptions** — Is the change bolted on as a workaround
-   over assumptions in the existing code that no longer hold (patching a symptom
-   in callers or layering special cases)? Flag places where reshaping the
-   underlying code first would eliminate the workaround and reduce total
-   complexity.
+1. **Scope & assumptions** — unrequested options, config knobs, impossible-state
+   fallbacks, or unrelated cosmetic churn. Do **not** penalize purposeful
+   refactors that adapt existing code so the change fits cleanly.
+2. **Reuse & reinvented wheels** — check in order:
+   - **This repo:** neighboring/shared helpers, types, or patterns.
+   - **Stdlib & installed dependencies:** read the dependency manifest
+     (`Cargo.toml`, `go.mod`, `package.json`, etc.) and check real library APIs
+     before keeping hand-rolled utilities.
+   - **External ecosystem:** for non-trivial bespoke mechanisms (parser, retry,
+     codec, pool, scheduler, etc.), search GitHub/registries for mature,
+     well-supported tools that could delete the custom code or reveal a cleaner
+     design.
+3. **Abstraction & tests** — single-use wrappers, traits with one real
+   implementation, redundant intermediate structs, derivable state, dead code
+   (apply the Deletion Test), plus bloated, overlapping, or change-detector
+   tests (per `writing-tests`).
+4. **Altitude & stale assumptions** — workarounds bolted over outdated
+   assumptions in existing code where reshaping the underlying code first would
+   lower total complexity.
 
 ### 3. Apply safe cuts & re-verify
 
-- Merge overlapping findings and apply every cleanup that **preserves intended
-  behavior** and reduces total complexity.
-- For **unrequested assumptions** that would change behavior if removed,
-  **adding a new external dependency**, or **larger refactors** to reshape stale
-  assumptions in existing code, do **not** do them silently — list them
-  explicitly for the user to approve (including roughly how much code could be
-  deleted and how well-supported any suggested library is).
-- Re-run the relevant tests/checks after applying edits so the simplified diff
-  is proven green.
+- Apply cleanups that preserve intended behavior and reduce total complexity.
+- Do **not** silently drop questionable scope that changes behavior, add a new
+  external dependency, or start a large refactor — list those for approval
+  (including rough LOC savings and library health/support where relevant).
+- Re-run relevant checks/tests so the simplified diff is proven green.
 
 ### 4. Report concisely
 
-Summarize in a few bullets:
 - **Cut / simplified:** what was removed or inlined (with rough LOC delta).
-- **Flagged for your call:** any speculative features/assumptions to drop, or
-  deeper refactors that would replace a workaround with a cleaner design.
-- **Verification:** exact check/test command re-run and its result.
+- **Flagged for your call:** speculative scope, external-library candidates, or
+  deeper refactors left for your decision.
+- **Verification:** exact check/test command re-run and result.
