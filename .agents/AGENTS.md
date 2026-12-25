@@ -8,6 +8,13 @@
 - Even if nothing off-the-shelf fits perfectly, knowing the state of the art is
   valuable reference. Summarize what exists and confirm with me before starting
   a custom implementation.
+- **Verify adoption and maintenance before recommending:** before recommending
+  any external project, crate, or tool, check its actual GitHub/registry stats
+  (stars, contributors, recent commits/releases, downloads, production
+  adoption). Do not recommend obscure, single-author, unmaintained, or
+  low-traction repos as solutions; if a small/experimental repo is worth
+  mentioning solely as a design reference, explicitly flag its stats and low
+  traction.
 
 ## Code editing
 
