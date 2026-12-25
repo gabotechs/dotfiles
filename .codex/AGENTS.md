@@ -1,1 +1,1 @@
-/Users/gabriel/.claude/CLAUDE.md
+../.agents/AGENTS.md
