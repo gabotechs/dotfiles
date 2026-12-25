@@ -9,6 +9,25 @@
   valuable reference. Summarize what exists and confirm with me before starting
   a custom implementation.
 
+## Code editing
+
+- **Surface assumptions before coding:** if a request is ambiguous or a simpler
+  interpretation exists, state your assumptions and ask rather than silently
+  building extra scope.
+- **Minimize new code:** prefer (1) not needing the code at all, (2) reusing
+  existing helpers/patterns in the repo, (3) stdlib or already-installed
+  dependencies, (4) the smallest direct implementation. Deletion beats addition.
+- **No speculative abstractions:** do not introduce single-use traits, wrappers,
+  generics, config knobs, feature flags, or "for later" hooks nobody asked for.
+  Apply the deletion test: if removing a helper or layer removes complexity
+  rather than duplicating it across real callers, inline it.
+- **Adapt existing code instead of bolting patches on:** if existing code rests
+  on assumptions that conflict with the new requirement, challenge them and
+  propose reshaping the existing code first so the new feature fits naturally,
+  rather than layering workarounds just to keep a diff small. Avoid unrelated
+  cosmetic churn, and never cut trust-boundary validation, error handling that
+  prevents data loss, or requested behavior.
+
 ## Commits
 
 - Never add a `Co-Authored-By` trailer (or any other AI attribution) to commit
