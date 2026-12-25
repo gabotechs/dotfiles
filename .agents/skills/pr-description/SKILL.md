@@ -47,8 +47,6 @@ description: Write, draft, or edit pull request titles and descriptions. Use whe
   - Never truncate a plan in a drawing: always show the full plan, even when
     only part of it changed from the previous drawing. Keep it small by picking
     a small example plan, not by cutting it.
-  - If the repository has a `plan-drawings` skill, load it before drawing a plan
-    in a code block.
   - Use a short heading only when it helps scanning (e.g. "What is X?",
     "Breaking changes"). Skip headings on short PRs.
   - Mention only what a reviewer needs: a note when the diff is mostly snapshot

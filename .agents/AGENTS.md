@@ -25,8 +25,7 @@
   on assumptions that conflict with the new requirement, challenge them and
   propose reshaping the existing code first so the new feature fits naturally,
   rather than layering workarounds just to keep a diff small. Avoid unrelated
-  cosmetic churn, and never cut trust-boundary validation, error handling that
-  prevents data loss, or requested behavior.
+  cosmetic churn.
 
 ## Commits
 

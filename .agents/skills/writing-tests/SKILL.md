@@ -7,76 +7,54 @@ metadata:
 
 # Writing Tests
 
-Every test costs human review and maintenance forever. Write tests that are
-short, isolated, consistent with their neighbors, and verify real behavior
-through public seams.
+Every test costs human review and maintenance forever.
 
 ## 1. Put tests where the codebase already tests that layer
 
-- **Before adding tests to a file, check how that area is already tested.**
-  If a file has no tests, that is usually intentional — its behavior is tested
-  indirectly through a higher-level module or an integration test suite.
-- Prefer adding a case to the existing test suite or harness over creating a
-  new `#[cfg(test)]` module full of synthetic setup in an internal file.
+- Before adding tests to a file, check how that area is already tested. A file
+  with no tests is usually tested indirectly through a higher-level module or
+  integration suite — add a case there instead of creating a new `#[cfg(test)]`
+  block full of synthetic setup.
 
-## 2. Keep a consistent shape across tests in the same file
+## 2. Keep tests in the same file consistent
 
-- **Match the surrounding file's testing strategy and structure.** If a chain
-  of tests covers different aspects of the same feature, every test should
-  follow the exact same rhythm (same builder/harness, same setup → act → assert
-  flow, same assertion style).
-- **The scan test:** once a human has read Test 1, they should immediately
-  recognize the structure of Tests 2..N and only have to read what varies.
-- Avoid mixing vastly different test strategies, ad-hoc helpers, or assertion
-  styles inside the same test file.
+- Match the surrounding file's strategy, builder/harness, setup → act → assert
+  rhythm, and assertion style.
+- **The scan test:** reading Test 1 should make the structure of Tests 2..N
+  immediately familiar so a reviewer only has to read what varies.
 
 ## 3. Keep every test narrow, readable, and non-overlapping
 
-- **One scenario per test:** test one focused behavior or edge case per test
-  function rather than bundling many unrelated checks into a single bulky test.
-- **Short and reviewable:** a human should be able to verify what a test proves
-  at a glance. Extract shared setup into the repo's existing test builders
-  rather than copy-pasting walls of boilerplate.
-- **No overlapping duplicates:** do not write multiple tests that cover the same
-  behavior from slightly different angles when one well-chosen test clearly
-  covers it better. Every test should earn its place by catching a distinct
-  failure mode.
-- **No fluff or change detectors:** skip tests for trivial constructors,
-  getters, forwarding wrappers, or upstream framework mechanics. Ask whether a
-  failure would mean a **bug** or an intentional **decision** — avoid asserting
-  constants, exact log wording, or raw source/config text; test the behavior
-  that depends on the decision instead.
+- **One scenario per test:** short, isolated, and reviewable at a glance using
+  existing repo test builders rather than bulky multi-assertion tests.
+- **No overlapping duplicates:** don't write multiple variants covering the same
+  behavior when one well-chosen case covers it better.
+- **No fluff or change detectors:** skip trivial constructors, getters,
+  forwarding wrappers, and upstream framework mechanics. A test failure should
+  signal a **bug**, not an intentional **decision** (avoid asserting constants,
+  exact log wording, or raw source/config text).
 
-## 4. Test real behavior through public seams (no fake mock theaters)
+## 4. Test real behavior through public seams
 
-- **Avoid testing private internals or asserting through side channels.**
-  Verify outcomes through the same public API callers use (not by peeking at
-  internal fields or private endpoints) so internal refactors keep tests green.
-- **Exercise real components by default.** Never invent elaborate mock
-  harnesses or synthetic helpers that end up testing the mock's own assumptions
-  rather than real behavior.
-- **If mocking a boundary is necessary:** mock only at the lowest slow/external
-  boundary (network, clocks, third-party APIs — never your own internal
-  modules) so you don't silently swallow real side effects. Ground mock
-  responses in real types, schemas, or recorded payloads to prevent **mock
-  drift**, and never assert on mock behavior itself.
-- **Hard to test = design signal:** if writing a clean test requires massive
-  setup, reaching into internals, or mocking several collaborators, reshape the
-  production seam/interface instead of building a giant test harness around it.
-- Keep test-only helpers and cleanup out of production types and APIs.
+- Verify outcomes through the public API callers use — never private internals,
+  internal fields, or side channels — so refactors don't break tests.
+- Exercise real components by default; never invent fake mock harnesses that end
+  up testing the mock's own assumptions.
+- When mocking is necessary, mock only at the lowest slow/external boundary
+  (network, clocks, third-party APIs — never your own modules) so real side
+  effects aren't swallowed, ground mocks in real schemas/payloads (no **mock
+  drift**), and never assert on mock behavior itself.
+- **Hard to test = design signal:** if a clean test needs massive setup or many
+  mocks, reshape the production seam instead of building a giant test harness.
+  Keep test-only helpers out of production types.
 
 ## 5. Honest expectations & bug-fix discipline
 
-- **Independent expected values:** use hand-checked literals, table-driven
-  `want` cases, specs, or an independent reference path (e.g., comparing an
-  optimized/adaptive execution against a baseline execution for exact result
-  equivalence). Never recompute `expected` with the same logic under test, and
-  review generated snapshots by hand before accepting them.
+- **Independent expected values:** use hand-checked literals, specs, or an
+  independent reference path (e.g., baseline vs. optimized equivalence) — never
+  recompute `expected` with the code under test, and review snapshots by hand.
 - **Assert real outcomes:** never write tests that only check "didn't panic" /
   `is_ok()` without verifying an observable result or side effect.
-- **Bug fixes fail first:** write the reproducing test before applying the fix
-  and confirm it fails for the expected reason.
-- **Quick check before finishing:** mentally mutate the code you changed (flip
-  a branch, boundary, or drop a side effect) — if a realistic bug wouldn't fail
-  any test, add a targeted case; if a test wouldn't catch a realistic bug,
-  delete it. Run the broader relevant suite and report any failures honestly.
+- **Bug fixes fail first:** watch the reproducing test fail before applying the
+  fix. Mentally mutate the changed code (branch, boundary, side effect) and drop
+  any test that wouldn't catch a realistic break.
