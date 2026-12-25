@@ -56,8 +56,7 @@
 - Never put `use` statements inside function bodies. Imports always go at the
   top of the file (or the top of the module, such as `mod tests`), gated with
   `#[cfg(...)]` when only feature-gated code needs them.
-- Prefer `cargo check -p <crate>` while iterating on types/borrows and
-  `cargo nextest run` (when installed) over `cargo test`.
+- Prefer `cargo check -p <crate>` while iterating on types/borrows.
 
 ## Documentation
 

@@ -39,16 +39,13 @@ When the worktree will compile Rust and the primary checkout has a warm
   `CARGO_TARGET_DIR` across parallel worktrees — Cargo takes an exclusive
   `.cargo-lock`, feature unification thrashes across branches, and stale
   binaries can leak between worktrees.
-- **Never** export a custom per-worktree `CARGO_TARGET_DIR` if `sccache` or
-  another `RUSTC_WRAPPER` is active (different target-dir env vars bust the
-  cache key).
 - Do not run `cargo clean` unless diagnosing corrupted build artifacts.
 
 ## 3. Iterate narrowly inside the worktree
 
 - Scope checks, tests, and benchmarks to the smallest affected target:
   - Type/borrow iteration: `cargo check -p <crate>`
-  - Tests: `cargo nextest run -p <crate> <test_filter>` (or `cargo test -p <crate> --test <file> <filter>`)
+  - Tests: `cargo test -p <crate> --test <file> <filter>`
   - Benchmarks: `cargo bench --bench <name> -- <single_case>`
 - Avoid full-workspace builds, unfiltered `cargo bench`, or known multi-minute
   integration suites during inner-loop iteration.

@@ -61,7 +61,7 @@ Confirm with the user which of these to install on the current machine:
 - **Terminal & font:** `alacritty` (`.alacritty.toml`) + **`JetBrainsMono Nerd Font`** (`brew install --cask font-jetbrains-mono-nerd-font`)
 - **macOS keyboard:** `karabiner-elements` (`.karabiner/hyper-key.json`)
 - **Editors:** VS Code (`.vscode/`), JetBrains IdeaVim (`.ideavimrc`)
-- **Toolchains referenced in `PATH`:** `go`, `pnpm`, `rustup`/`cargo` (plus optional `cargo-nextest` and `sccache`), `flutter`
+- **Toolchains referenced in `PATH`:** `go`, `pnpm`, `rustup`/`cargo`, `flutter`
 
 ## 4. Coding agents setup (Claude Code, Codex, OpenCode, Pi)
 
