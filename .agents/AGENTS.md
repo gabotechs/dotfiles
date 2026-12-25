@@ -50,3 +50,4 @@
 - Load the `pr-description` skill before drafting or updating a pull request
   description.
 - Load the `pr-review` skill before reviewing a PR or posting review comments.
+- Load the `writing-tests` skill before writing or modifying tests.
