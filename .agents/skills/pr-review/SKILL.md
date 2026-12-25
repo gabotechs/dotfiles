@@ -1,0 +1,36 @@
+---
+name: pr-review
+description: Review a pull request, diff, or branch changes and draft or post GitHub review comments. Use whenever asked to review code, audit a PR, or leave review comments.
+---
+
+# Code review
+
+## How to review
+
+- Review from fresh context whenever possible (if you wrote the changes in this
+  session, delegate the diff review to a subagent so it inspects the code
+  without implementation bias).
+- Read the diff against the surrounding codebase and the PR's stated intent:
+  focus on correctness, hidden bugs, edge cases, invariants, and architectural
+  fit rather than style nitpicks.
+
+## Comment structure
+
+Structure every review comment like this:
+
+```
+<short to the point summary>
+
+<if necessary, longer explanation, but only if the short explanation falls short>
+
+<if there's a hidden bug, enumerated list of steps to reproduce, each list point should be small and concise>
+```
+
+- Only add the explanation and reproduction steps when they are needed. Most
+  comments are just the summary.
+
+## Posting to GitHub
+
+- Always post review comments as a **pending review** (leave out `event` when
+  creating it through the API) so I can check them and submit the review myself.
+- Never submit a review directly.
