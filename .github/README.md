@@ -58,7 +58,7 @@ tracked in this repo).
 
 Confirm with the user which of these to install on the current machine:
 
-- **Terminal & font:** `alacritty` (`.alacritty.toml`) + **`JetBrainsMono Nerd Font`** (`brew install --cask font-jetbrains-mono-nerd-font`)
+- **Terminal & font:** `ghostty` (`brew install --cask ghostty`, `.config/ghostty/config`) + **`JetBrainsMono Nerd Font`** (`brew install --cask font-jetbrains-mono-nerd-font`)
 - **macOS keyboard:** `karabiner-elements` (`.karabiner/hyper-key.json`)
 - **Editors:** VS Code (`.vscode/`), JetBrains IdeaVim (`.ideavimrc`)
 - **Toolchains referenced in `PATH`:** `go`, `pnpm`, `rustup`/`cargo`, `flutter`
