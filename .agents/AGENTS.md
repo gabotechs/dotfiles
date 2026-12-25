@@ -27,6 +27,17 @@
   rather than layering workarounds just to keep a diff small. Avoid unrelated
   cosmetic churn.
 
+## Fast iteration
+
+- **Scope tightly while iterating:** compile, test, and benchmark only the
+  smallest affected package, target, or filter — never build an entire
+  workspace/monorepo or run unfiltered test/benchmark suites in the inner loop.
+- **Filter benchmarks to the concrete case:** run only the specific benchmark or
+  case that reproduces the workload, never the whole suite.
+- **Widen deliberately:** before running broader checks at the end, inspect test
+  targets first and skip multi-minute integration/matrix suites unless directly
+  relevant or requested.
+
 ## Commits
 
 - Never add a `Co-Authored-By` trailer (or any other AI attribution) to commit
@@ -38,6 +49,8 @@
 - Never put `use` statements inside function bodies. Imports always go at the
   top of the file (or the top of the module, such as `mod tests`), gated with
   `#[cfg(...)]` when only feature-gated code needs them.
+- Prefer `cargo check -p <crate>` while iterating on types/borrows and
+  `cargo nextest run` (when installed) over `cargo test`.
 
 ## Documentation
 
@@ -50,3 +63,5 @@
   description.
 - Load the `pr-review` skill before reviewing a PR or posting review comments.
 - Load the `writing-tests` skill before writing or modifying tests.
+- Load the `rust-worktree` skill before creating or removing a git worktree in a
+  Rust repository.
