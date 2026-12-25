@@ -7,6 +7,7 @@ description: Review a pull request, diff, or branch changes and draft or post Gi
 
 ## How to review
 
+- **Read-only:** do not edit repository files during a review.
 - Review from fresh context whenever possible (if you wrote the changes in this
   session, delegate the diff review to a subagent so it inspects the code
   without implementation bias).
@@ -46,8 +47,10 @@ Structure every review comment like this:
 - Only add the explanation and reproduction steps when they are needed. Most
   comments are just the summary.
 
-## Posting to GitHub
+## Output & GitHub posting
 
-- Always post review comments as a **pending review** (leave out `event` when
-  creating it through the API) so I can check them and submit the review myself.
-- Never submit a review directly.
+- **Local diffs** (uncommitted or unpushed branch): print findings in the
+  terminal.
+- **GitHub PRs:** always post review comments as a **pending review** (leave out
+  `event` when creating it through the API) so I can check them and submit the
+  review myself. Never submit a review directly.
