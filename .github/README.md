@@ -63,7 +63,7 @@ Confirm with the user which of these to install on the current machine:
 - **Editors:** VS Code (`.vscode/`), JetBrains IdeaVim (`.ideavimrc`)
 - **Toolchains referenced in `PATH`:** `go`, `pnpm`, `rustup`/`cargo` (plus optional `cargo-nextest` and `sccache`), `flutter`
 
-## 4. Coding agents setup (Claude Code, Codex, OpenCode)
+## 4. Coding agents setup (Claude Code, Codex, OpenCode, Pi)
 
 All global agent instructions and portable skills live under `~/.agents/` and
 are wired into each harness via relative symlinks:
@@ -72,16 +72,18 @@ are wired into each harness via relative symlinks:
   - `~/.claude/CLAUDE.md` → `../.agents/AGENTS.md`
   - `~/.codex/AGENTS.md` → `../.agents/AGENTS.md`
   - `~/.config/opencode/AGENTS.md` → `../../.agents/AGENTS.md`
+  - `~/.pi/agent/AGENTS.md` → `../../.agents/AGENTS.md`
 - `~/.agents/skills/*`
-  - Discovered natively by **Codex** and **OpenCode**
+  - Discovered natively by **Codex**, **OpenCode**, and **Pi**
   - Symlinked per-skill into `~/.claude/skills/<name>` → `../../.agents/skills/<name>` for **Claude Code**
 
 ### Verify after install
-1. Confirm every symlink under `~/.claude/`, `~/.codex/`, and `~/.config/opencode/` resolves to an existing file or directory.
+1. Confirm every symlink under `~/.claude/`, `~/.codex/`, `~/.config/opencode/`, and `~/.pi/agent/` resolves to an existing file or directory.
 2. Start a fresh `zsh` login shell (`zsh -l -c 'echo ok'`) and verify `.zshrc` loads without missing-command errors (`zoxide`, `fzf`, `nvim`, `config status`).
 
 ## Repository hygiene
 
 This repository is **public**. Never `config add` secrets, credentials,
 machine-specific configs (`~/.config/opencode/opencode.jsonc`,
-`~/.claude/settings.json`, `~/.codex/config.toml`), or work-specific skills.
+`~/.claude/settings.json`, `~/.codex/config.toml`, `~/.pi/agent/mcp.json`), or
+work-specific skills.
