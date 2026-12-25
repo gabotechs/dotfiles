@@ -59,8 +59,8 @@ PROMPT='%{$fg[blue]%}%~%{$reset_color%} %{$fg[green]%}%#%{$reset_color%} '
 
 eval "$(zoxide init zsh)"
 
-if command -v exa &> /dev/null; then
-  alias ls=exa
+if command -v eza &> /dev/null; then
+  alias ls=eza
 fi
 
 

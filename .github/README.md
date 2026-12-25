@@ -47,7 +47,7 @@ Install the core dependencies required for `.zshrc` to load cleanly:
 | **Oh My Zsh** | Auto-installed | `.zshrc` installs `~/.oh-my-zsh` automatically if missing (`git`, `aws` plugins) |
 | **`zsh-vi-mode`** | Auto-installed | `.zshrc` clones it into `$ZSH/custom/plugins/zsh-vi-mode` automatically |
 | **`xclip`** (Linux only) | Core on Linux | Used by `cbread`/`cbprint` for `zsh-vi-mode` clipboard integration (macOS uses built-in `pbcopy`/`pbpaste`) |
-| **`exa`** (or `eza`) | Optional | `.zshrc` aliases `ls=exa` when `exa` is installed |
+| **`eza`** | Optional | `.zshrc` aliases `ls=eza` when `eza` is installed |
 
 ### Machine-local shell overrides
 Put machine-specific or work-specific exports, tokens, and aliases in
