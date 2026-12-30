@@ -53,6 +53,9 @@ let mapleader = " "
 :map <C-h>      <Action>(SelectInProjectView)
 :map <C-l>      <Action>(ActivateTerminalToolWindow)
 :map <leader>a  <Action>(Activateair.threadsToolWindow)<Action>(AgentThreads.SelectSession)
+sethandler <C-\> a:vim
+:map <C-\>      <Action>(AgentPrompt.AddToAgentContext)
+:imap <C-\>     <Action>(AgentPrompt.AddToAgentContext)
 :map <leader>b  <Action>(RecentFiles)
 :map <leader>/  <Action>(CommentByLineComment)
 :map <leader>gr <Action>(Vcs.RollbackChangedLines)
